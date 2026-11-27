@@ -260,7 +260,6 @@
           <ul class="points">
             <li><strong>One gallery.</strong> Pictures and videos open in a viewer you step through. Pages and documents open at full size.</li>
             <li><strong>Share links.</strong> A public URL for one asset, with an expiry, that you revoke at any time. It always shows the asset as it is now.</li>
-            <li><strong>Share a conversation.</strong> Send someone a link to a live session. They chat, steer and answer approvals in it; the agent, machines and permissions stay yours.</li>
           </ul>
         </div>
         <div>
@@ -273,7 +272,37 @@
       </div>
     </section>
 
-    <!-- 05 · built right -->
+    <!-- 05 · together -->
+    <section class="section" id="together" aria-labelledby="together-title">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">Together</p>
+          <h2 id="together-title">Share the session, not just the result.</h2>
+          <p class="intro">Send a collaborator a link to a live conversation. They work in it with your agent, your machines and your provider account, on the project you already share, with nothing to install and no keys to hand over.</p>
+          <ul class="points">
+            <li><strong>Your setup, their hands.</strong> Guests send messages and files, steer, stop and answer approvals. The agent, model, machines and permissions stay as you set them.</li>
+            <li><strong>A link per person.</strong> Each guest's messages carry the name on their link, and you revoke one link without touching the others.</li>
+            <li><strong>Watch-only when you want.</strong> Turn sending off and a link only follows along, live.</li>
+            <li><strong>A link is a key.</strong> A guest's turns run with the session's tools on your account, so hand one out as you would a shell.</li>
+          </ul>
+        </div>
+        <div class="panel guests" role="img" aria-label="A shared session. You ask for an eval rerun on labpc, the agent starts it, Alice joins through her link and asks for per-task logging, and the agent adds it. Below, two links: Alice can send, Ben watches.">
+          <div class="guest-bar" aria-hidden="true"><b>Rerun the grasp eval</b><span class="chip"><span class="live-dot"></span>2 guests</span></div>
+          <div class="chat" aria-hidden="true">
+            <div class="say me g1"><small>You</small><p>Rerun the eval on labpc with seed 3.</p></div>
+            <div class="say bot g2"><small>primary · labpc</small><p>Running <code>eval.py --seed 3</code> on the GPU.</p></div>
+            <div class="say them g3"><small>Alice · via link</small><p>Log per-task success too, I want to plot it.</p></div>
+            <div class="say bot g4"><small>primary · labpc</small><p>Added per-task logging. 14 of 20 tasks done.</p></div>
+          </div>
+          <ul class="links" aria-hidden="true">
+            <li><b>Alice</b><span class="switch on"></span><small>can send</small><span class="chip">7 days</span></li>
+            <li><b>Ben</b><span class="switch"></span><small>watch only</small><span class="chip">1 day</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · built right -->
     <section class="section" id="built" aria-labelledby="built-title">
       <div class="wrap">
         <div class="section-head">

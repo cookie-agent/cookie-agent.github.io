@@ -411,7 +411,34 @@ h2 { margin: 14px 0 0; font-size: clamp(30px, 3.8vw, 44px); line-height: 1.1; le
 .link-card code { flex: 1; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .link-card .chip { flex: none; }
 
-/* 05 · built right grid */
+/* 05 · together: a shared session whose messages arrive in turn, 12 s a loop. */
+.guest-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.guest-bar b { font-weight: 600; }
+.chat { display: grid; gap: 12px; padding: 18px 0; }
+.say { max-width: 84%; opacity: 0; animation: 12s infinite; }
+.say small { display: block; margin-bottom: 4px; font-size: 12px; color: var(--muted); }
+.say p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--fg); }
+.say code { background: var(--sunken); padding: 1px 5px; border-radius: 5px; }
+.say.me, .say.them { justify-self: end; text-align: right; }
+.say.me p, .say.them p { display: inline-block; text-align: left; padding: 8px 12px; border-radius: 14px; background: var(--sunken); }
+.say.them small { color: var(--accent); }
+.say.them p { background: var(--accent-soft); }
+.g1 { animation-name: say1; } .g2 { animation-name: say2; } .g3 { animation-name: say3; } .g4 { animation-name: say4; }
+@keyframes say1 { 0%, 3% { opacity: 0; transform: translateY(6px); } 7%, 94% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes say2 { 0%, 18% { opacity: 0; transform: translateY(6px); } 22%, 94% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes say3 { 0%, 38% { opacity: 0; transform: translateY(6px); } 42%, 94% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes say4 { 0%, 56% { opacity: 0; transform: translateY(6px); } 60%, 94% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .say { animation: none; opacity: 1; } }
+.links { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px dashed var(--line-2); display: grid; gap: 10px; }
+.links li { display: grid; grid-template-columns: 56px 30px 1fr auto; align-items: center; gap: 10px; font-size: 13.5px; }
+.links b { font-weight: 600; }
+.links small { color: var(--muted); font-size: 13px; }
+.switch { position: relative; width: 30px; height: 18px; border-radius: 999px; background: var(--line-2); }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--raised); box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); }
+.switch.on { background: var(--accent); }
+.switch.on::after { left: 14px; }
+
+/* 06 · built right grid */
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 48px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .grid article { padding: 26px 26px 30px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .grid svg { width: 22px; height: 22px; color: var(--accent); }
