@@ -34,4 +34,4 @@ Push to the `main` branch of `cookie-agent/cookie-agent.github.io`, then set
     and the same session in the TUI (`tui-*.png`);
   - `scripts/web-screenshots.sh --share <dir>` photographs a reply with a
     chart and an HTML report (`share-*.png`), here cropped to the
-    conversation and the report, 1183×610 from (257, 290).
+    conversation and the report, 1183×852 from (257, 48).

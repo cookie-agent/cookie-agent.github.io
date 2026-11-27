@@ -119,20 +119,21 @@
             <li><strong>Work across machines in one session.</strong> An agent attaches another machine with <code>attach_machine</code> and reads, edits and runs commands there. Every tool call names the machine it ran on.</li>
             <li><strong>Keys stay home.</strong> API calls, usage and cost live with the daemon; runtimes on other machines never hold your credentials.</li>
             <li><strong>Learn once, everywhere.</strong> A skill installed or a fact remembered reaches every session on every machine.</li>
-            <li><strong>Every client, live.</strong> Send from the browser, watch in the terminal, approve from your phone.</li>
+            <li><strong>A sandbox per session.</strong> A runtime can be a container the daemon starts for one session, stops when it sits idle and removes with the session.</li>
           </ul>
         </div>
         <div class="panel">
-          <svg class="topology" viewBox="0 0 460 300" role="img" aria-label="Terminal, browser and phone connect to one daemon holding sessions, memory, keys and schedules. The daemon runs tools in runtimes on this machine, on labpc over ssh, and on a devbox that dials in.">
+          <svg class="topology" viewBox="0 0 460 312" role="img" aria-label="Terminal, browser and phone connect to one daemon holding sessions, memory, keys and schedules. The daemon runs tools in runtimes on this machine, on labpc over ssh, on a devbox that dials in, and in a sandbox container started for one session.">
             <path class="link" d="M110 50 H132 V150 H152"/>
             <path class="link" d="M110 150 H152"/>
             <path class="link" d="M110 250 H132 V150"/>
-            <path class="link" d="M290 150 H310 V50 H330"/>
-            <path class="link" d="M290 150 H330"/>
-            <path class="link" d="M310 150 V250 H330"/>
+            <path class="link" d="M290 150 H310 V31 H330"/>
+            <path class="link" d="M310 109 H330"/>
+            <path class="link" d="M310 187 H330"/>
+            <path class="link" d="M310 150 V265 H330"/>
             <path class="flow" d="M110 150 H152"/>
-            <path class="flow" d="M290 150 H310 V50 H330"/>
-            <path class="flow" d="M290 150 H310 V250 H330"/>
+            <path class="flow" d="M290 150 H310 V109 H330"/>
+            <path class="flow late" d="M290 150 H310 V265 H330"/>
 
             <rect class="node" x="1" y="26" width="109" height="48" rx="11"/>
             <text class="t" x="16" y="55">terminal</text>
@@ -141,26 +142,32 @@
             <rect class="node" x="1" y="226" width="109" height="48" rx="11"/>
             <text class="t" x="16" y="255">phone</text>
 
-            <rect class="root" x="152" y="70" width="138" height="160" rx="14"/>
-            <text class="t on-root" x="168" y="100">daemon</text>
-            <text class="s on-root" x="168" y="126">sessions</text>
-            <text class="s on-root" x="168" y="146">memory</text>
-            <text class="s on-root" x="168" y="166">providers · keys</text>
-            <text class="s on-root" x="168" y="186">skills</text>
-            <text class="s on-root" x="168" y="206">schedules</text>
+            <rect class="root" x="152" y="60" width="138" height="180" rx="14"/>
+            <text class="t on-root" x="168" y="90">daemon</text>
+            <text class="s on-root" x="168" y="116">sessions</text>
+            <text class="s on-root" x="168" y="136">memory</text>
+            <text class="s on-root" x="168" y="156">providers · keys</text>
+            <text class="s on-root" x="168" y="176">skills</text>
+            <text class="s on-root" x="168" y="196">schedules</text>
+            <text class="s on-root" x="168" y="216">webhooks</text>
 
-            <rect class="node" x="330" y="20" width="129" height="60" rx="11"/>
-            <text class="t" x="345" y="46">this machine</text>
-            <text class="s" x="345" y="65">local</text>
-            <rect class="node" x="330" y="120" width="129" height="60" rx="11"/>
-            <text class="t" x="345" y="146">labpc</text>
-            <text class="s" x="345" y="165">over ssh</text>
-            <rect class="node" x="330" y="220" width="129" height="60" rx="11"/>
-            <text class="t" x="345" y="246">devbox</text>
-            <text class="s" x="345" y="265">dials in</text>
+            <rect class="node" x="330" y="4" width="129" height="54" rx="11"/>
+            <text class="t" x="345" y="27">this machine</text>
+            <text class="s" x="345" y="45">local</text>
+            <rect class="node" x="330" y="82" width="129" height="54" rx="11"/>
+            <text class="t" x="345" y="105">labpc</text>
+            <text class="s" x="345" y="123">over ssh</text>
+            <rect class="node" x="330" y="160" width="129" height="54" rx="11"/>
+            <text class="t" x="345" y="183">devbox</text>
+            <text class="s" x="345" y="201">dials in</text>
+            <g class="temp">
+              <rect class="node" x="330" y="238" width="129" height="54" rx="11"/>
+              <text class="t" x="345" y="261">sandbox</text>
+              <text class="s" x="345" y="279">one per session</text>
+            </g>
 
-            <text class="lab" x="131" y="296" text-anchor="middle">client protocol</text>
-            <text class="lab" x="310" y="296" text-anchor="middle">runtime protocol</text>
+            <text class="lab" x="131" y="308" text-anchor="middle">client protocol</text>
+            <text class="lab" x="310" y="308" text-anchor="middle">runtime protocol</text>
           </svg>
         </div>
       </div>
@@ -172,7 +179,7 @@
         <div>
           <p class="kicker">Your harness</p>
           <h2 id="harness-title">Bring Claude Code or Codex.</h2>
-          <p class="intro">Agents that speak the Agent Client Protocol run as Cookie Agent agents, on the machine you pick and with that machine's own login. Their turns, tool calls and plans land in the same transcript, on every client.</p>
+          <p class="intro">Claude Code, Codex, Antigravity CLI and other agents that speak the Agent Client Protocol run as Cookie Agent agents, on the machine you pick and with that machine's own login. Their turns, tool calls and plans land in the same transcript, on every client.</p>
           <ul class="points">
             <li><strong>They get Cookie Agent's tools:</strong> shared memory, schedules, delegation to other agents and your MCP servers.</li>
             <li><strong>Your rules answer their permission requests</strong>, and anything left to ask reaches you on whichever client you have open.</li>
@@ -184,7 +191,7 @@
           <div class="lineup">
             <div class="agent-row"><span class="mark">CC</span><div><b>Claude Code</b><small>ACP agent</small></div><span class="chip"><span class="live-dot" aria-hidden="true"></span>labpc</span></div>
             <div class="agent-row"><span class="mark">Cx</span><div><b>Codex</b><small>ACP agent</small></div><span class="chip">this machine</span></div>
-            <div class="agent-row"><span class="mark">Gm</span><div><b>Gemini CLI</b><small>ACP agent</small></div><span class="chip">devbox</span></div>
+            <div class="agent-row"><span class="mark">Ag</span><div><b>Antigravity CLI</b><small>ACP agent</small></div><span class="chip">devbox</span></div>
             <div class="agent-row"><span class="mark"><img src="logo.svg" alt="" width="22" height="22"></span><div><b>primary</b><small>Cookie Agent's own, on any provider</small></div><span class="chip">any machine</span></div>
           </div>
           <div class="tools-row"><span>Every agent gets</span><span class="chip accent">memory</span><span class="chip accent">schedules</span><span class="chip accent">delegate</span><span class="chip accent">message</span><span class="chip accent">MCP servers</span><span class="chip accent">attach_machine</span></div>
@@ -198,18 +205,37 @@
         <div>
           <p class="kicker">Always on</p>
           <h2 id="always-title">It keeps working when you step away.</h2>
-          <p class="intro">Close the laptop and the daemon carries on. Agents run on time, pick up where they left off and remember what they learned.</p>
+          <p class="intro">Close the laptop and the daemon carries on. Agents run on time, wake when something happens, tell you when they need you and remember what they learned.</p>
           <ul class="points">
             <li><strong>Schedules.</strong> Send a prompt once after a delay or on a cron schedule, into a session or a new one. Agents schedule their own follow-ups too.</li>
+            <li><strong>Webhooks.</strong> A URL that wakes an agent. A GitHub event, a CI failure or a phone shortcut becomes a message in a session, or starts a new one.</li>
+            <li><strong>Notifications.</strong> Your phone hears when a session settles or an approval waits, so you answer from wherever you are.</li>
             <li><strong>Memory.</strong> Notes about you, your projects and your machines that every later session sees or finds again, and that you can read and edit.</li>
             <li><strong>Projects.</strong> A body of work you come back to, with its own <code>AGENTS.md</code>, default machines and agent, and memory.</li>
-            <li><strong>Cache-aware.</strong> Optionally, an idle session is compacted just before its prompt cache expires, while the cache is still warm.</li>
           </ul>
         </div>
         <div class="stack">
-          <div class="card">
-            <div class="card-head"><div><div class="card-title">Nightly dependency check</div><div class="card-sub">into a new session · project greeter</div></div><span class="cron">0 3 * * *</span></div>
-            <div class="runs" aria-label="The last fourteen runs all finished"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i></div>
+          <div class="card wake" role="img" aria-label="A schedule, a webhook and a follow-up each wake a session in turn. The session works, then a notification reaches your phone: the nightly check finished, an issue needs your approval, the training run is done.">
+            <div class="card-head"><div class="card-title">What wakes an agent</div><span class="card-sub">while you are away</span></div>
+            <ul class="triggers" aria-hidden="true">
+              <li class="p1"><span>schedule</span><code>0 3 * * *</code><em>Nightly dependency check</em></li>
+              <li class="p2"><span>webhook</span><code>POST /hooks/…</code><em>GitHub issues</em></li>
+              <li class="p3"><span>follow-up</span><code>in 20 min</code><em>Check the training run</em></li>
+            </ul>
+            <div class="phases" aria-hidden="true">
+              <div class="phase p1">
+                <div class="session-row "><span class="state" aria-hidden="true"></span><b>Nightly dependency check</b><span class="labels"><small class="working">working…</small><small class="done">finished</small></span></div>
+                <div class="push"><img src="logo.svg" alt="" width="28" height="28"><div><b>greeter</b><small>Two updates applied. The tests pass.</small></div><span>now</span></div>
+              </div>
+              <div class="phase p2">
+                <div class="session-row ask"><span class="state" aria-hidden="true"></span><b>Issue #214</b><span class="labels"><small class="working">working…</small><small class="done">waiting for you</small></span></div>
+                <div class="push"><img src="logo.svg" alt="" width="28" height="28"><div><b>Approval needed</b><small>Issue #214 wants to run <code>git push</code>.</small></div><span>now</span></div>
+              </div>
+              <div class="phase p3">
+                <div class="session-row "><span class="state" aria-hidden="true"></span><b>Training run</b><span class="labels"><small class="working">working…</small><small class="done">finished</small></span></div>
+                <div class="push"><img src="logo.svg" alt="" width="28" height="28"><div><b>labpc</b><small>Epoch 40 done. Checkpoint saved.</small></div><span>now</span></div>
+              </div>
+            </div>
           </div>
           <div class="card">
             <div class="card-head"><div class="card-title">Memory</div><span class="card-sub">shared by every session</span></div>
@@ -232,14 +258,15 @@
           <h2 id="share-title">Agents hand you things. You hand them on.</h2>
           <p class="intro">An agent can give you a chart, a report, a video or a whole HTML page. It shows up as a card in the reply, and what it keeps lives in your Assets.</p>
           <ul class="points">
+            <li><strong>One gallery.</strong> Pictures and videos open in a viewer you step through. Pages and documents open at full size.</li>
             <li><strong>Share links.</strong> A public URL for one asset, with an expiry, that you revoke at any time. It always shows the asset as it is now.</li>
             <li><strong>Share a conversation.</strong> Send someone a link to a live session. They chat, steer and answer approvals in it; the agent, machines and permissions stay yours.</li>
           </ul>
         </div>
         <div>
           <div class="shot">
-            <img class="only-light" src="shots/share-light.webp" alt="A reply with a benchmark chart and an HTML report as cards, the report open beside the chat." width="1183" height="610">
-            <img class="only-dark" src="shots/share-dark.webp" alt="" width="1183" height="610">
+            <img class="only-light" src="shots/share-light.webp" alt="A reply with a benchmark chart and an HTML report as cards, the report open beside the chat." width="1183" height="852">
+            <img class="only-dark" src="shots/share-dark.webp" alt="" width="1183" height="852">
           </div>
           <div class="link-card"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><code>https://agents.example.dev/s/k3v9xq…</code><span class="chip">expires in 30 days</span></div>
         </div>
@@ -257,12 +284,7 @@
           <article>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
             <h3>See everything the model sees</h3>
-            <p>Your agent document is the system prompt. Every part added to it, from the working directory to memory and skills, shows in the transcript, and the optional ones switch off.</p>
-          </article>
-          <article>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            <h3>Swap the team with a preset</h3>
-            <p>An agent is a Markdown file with its prompt, models and permissions. A folder of them is a preset; switch with <code>/preset</code> or <code>--preset</code>.</p>
+            <p>An agent is a Markdown file: the system prompt, with its models and permissions. Every part added to it, from memory to skills, shows in the transcript. A folder of agents is a preset you switch with <code>/preset</code>.</p>
           </article>
           <article>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h6M9 6h6"/></svg>
@@ -280,9 +302,14 @@
             <p>MCP servers start when a session needs them and stop when idle. Plugins add tools, settings and pages of their own.</p>
           </article>
           <article>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+            <h3>Talk instead of typing</h3>
+            <p>Dictate into the composer in the browser or on your phone. The daemon transcribes with the speech backend you choose, hosted or a local Whisper.</p>
+          </article>
+          <article>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
             <h3>Any provider, every token counted</h3>
-            <p>Managed and custom providers with per-agent fallback chains. Usage and cost per session, and durable sessions you fork and revert.</p>
+            <p>Managed and custom providers, or your ChatGPT plan, with per-agent fallback chains. Usage and cost per session, and sessions you fork and revert.</p>
           </article>
         </div>
       </div>
