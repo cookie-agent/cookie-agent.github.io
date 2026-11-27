@@ -117,6 +117,7 @@
           <p class="intro">One daemon holds your sessions, memory, provider keys and skills. Runtimes carry the tools to wherever your code lives: this machine, a server over ssh, or a box behind a firewall that dials in.</p>
           <ul class="points">
             <li><strong>Work across machines in one session.</strong> An agent attaches another machine with <code>attach_machine</code> and reads, edits and runs commands there. Every tool call names the machine it ran on.</li>
+            <li><strong>Projects.</strong> Group the sessions of one body of work, with its own <code>AGENTS.md</code>, default machines and agent, and memory.</li>
             <li><strong>Keys stay home.</strong> API calls, usage and cost live with the daemon; runtimes on other machines never hold your credentials.</li>
             <li><strong>Learn once, everywhere.</strong> A skill installed or a fact remembered reaches every session on every machine.</li>
             <li><strong>A sandbox per session.</strong> A runtime can be a container the daemon starts for one session, stops when it sits idle and removes with the session.</li>
@@ -211,7 +212,6 @@
             <li><strong>Webhooks.</strong> A URL that wakes an agent. A GitHub event, a CI failure or a phone shortcut becomes a message in a session, or starts a new one.</li>
             <li><strong>Notifications.</strong> Your phone hears when a session settles or an approval waits, so you answer from wherever you are.</li>
             <li><strong>Memory.</strong> Notes about you, your projects and your machines that every later session sees or finds again, and that you can read and edit.</li>
-            <li><strong>Projects.</strong> A body of work you come back to, with its own <code>AGENTS.md</code>, default machines and agent, and memory.</li>
           </ul>
         </div>
         <div class="stack">
